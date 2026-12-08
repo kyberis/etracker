@@ -6,7 +6,8 @@ import { log } from "@/lib/log";
 /**
  * Foreign exchange (FX) rate service.
  *
- * - Free, key-less source: `https://api.exchangerate.host/convert?from=…&to=…`.
+ * - Key-less source: ECB reference rates in the exchangerate.host `/convert`
+ *   response shape (`api.exchangerate.host` itself now requires an access key).
  * - Rates are cached in Vercel Runtime Cache for one hour, tagged so an admin
  *   could invalidate them out-of-band if the upstream goes wrong.
  * - On upstream failure we throw `FxUnavailableError` so callers (REST/AI
@@ -18,7 +19,7 @@ import { log } from "@/lib/log";
 
 const CACHE_NAMESPACE = "etracker:fx";
 const CACHE_TTL_SECONDS = 60 * 60; // 1 hour
-const FX_API_BASE = "https://api.exchangerate.host";
+const FX_API_BASE = "https://allratestoday.com/api/compat/exchangerate-host";
 
 export class FxUnavailableError extends Error {
   constructor(public readonly from: string, public readonly to: string, cause?: unknown) {
